@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ziffern üben</title>
+<meta name="claude:search" content="Lernspiel zum Benennen der Ziffern 0 bis 9. Eine grosse Ziffer erscheint in der Mitte; ein Einhorn mit grünem Haken zählt sie als gewusst, ein blaues Häschen spricht das Zahlwort vor. Schwierige Ziffern kommen häufiger. Am Ende zeigt eine Übersicht, was schon gut geht. Rosa, blau und violett gestaltet; Karteikarten, Zahlen lernen.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#ffd3e6;--floor:#f9a8cb;--ink:#35205f;--blue:#3f86e8;--violet:#8a5cd6;--green:#1f9d57}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 Andika,"Trebuchet MS",sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:4px solid var(--ink);outline-offset:4px;border-radius:20px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#game{min-height:100%;display:grid;grid-template-rows:auto 1fr;background:linear-gradient(var(--bg) 72%,var(--floor) 72%)}
+header{display:flex;justify-content:flex-end;padding:12px 16px}
+#end{min-height:44px;padding:6px 16px;border-radius:22px;background:#fff;font-size:15px}
+.play{display:grid;grid-template-columns:1fr minmax(0,1.25fr) 1fr;gap:clamp(12px,3vw,48px);align-items:center;width:100%;max-width:1140px;margin:auto;padding:0 20px 28px}
+#card{position:relative;background:#fff;border-radius:40px;height:min(62vh,460px);display:grid;place-items:center;box-shadow:0 10px 0 #e986b3;transition:box-shadow .2s}
+#card.ok{box-shadow:0 10px 0 #e986b3,inset 0 0 0 10px var(--green)}
+#digit{font-size:min(46vh,340px);font-weight:700;line-height:1;user-select:none}
+.animal{position:relative;display:block;width:100%;padding:0;align-self:end;text-align:center;font-weight:700;font-size:19px}
+.animal svg{display:block;width:100%;max-height:44vh;overflow:visible;transition:transform .18s}
+.animal:active svg,.animal.on svg{transform:translateY(-10px)}
+.animal span{display:inline-block;margin-top:12px;padding:6px 16px;border-radius:20px;background:#fff}
+.busy .animal:not(.on){opacity:.45}
+.busy .animal{cursor:default}
+#bubble{position:absolute;left:18px;top:18px;padding:8px 22px;border-radius:24px 24px 24px 4px;background:var(--blue);background:#2f6fca;color:#fff;font-size:clamp(22px,3vw,32px);font-weight:700}
+@media(max-width:640px),(orientation:portrait){
+ .play{grid-template-columns:1fr 1fr;grid-template-areas:"c c" "a b";max-width:640px;gap:20px 24px}
+ #card{grid-area:c;height:min(44vh,480px)}#digit{font-size:min(36vh,360px)}
+ #no{grid-area:a}#yes{grid-area:b}.animal svg{max-height:27vh}.animal{font-size:17px}.animal span{padding:6px 12px}
+}
+</style>
+<main id="game">
+ <header><button id="end">Beenden</button></header>
+ <div class="play" id="play">
+  <button class="animal" id="no" aria-label="Weiss ich nicht, vorsagen">
+   <svg viewBox="0 0 240 250" aria-hidden="true">
+    <ellipse cx="120" cy="240" rx="66" ry="8" fill="#e07fae"/>
+    <circle cx="166" cy="212" r="15" fill="#fff"/>
+    <g fill="#9cc3f7"><ellipse cx="90" cy="48" rx="18" ry="48" transform="rotate(-9 90 48)"/><ellipse cx="150" cy="48" rx="18" ry="48" transform="rotate(9 150 48)"/></g>
+    <g fill="#ffc2da"><ellipse cx="91" cy="52" rx="9" ry="33" transform="rotate(-9 91 52)"/><ellipse cx="149" cy="52" rx="9" ry="33" transform="rotate(9 149 52)"/></g>
+    <path d="M120 152c32 0 48 26 48 54 0 24-18 34-48 34s-48-10-48-34c0-28 16-54 48-54z" fill="#9cc3f7"/>
+    <ellipse cx="120" cy="210" rx="28" ry="27" fill="#eaf3ff"/>
+    <g fill="#b4d3fb"><ellipse cx="92" cy="234" rx="21" ry="11"/><ellipse cx="148" cy="234" rx="21" ry="11"/></g>
+    <path d="M120 76c46 0 74 24 74 56 0 30-28 46-74 46s-74-16-74-46c0-32 28-56 74-56z" fill="#9cc3f7"/>
+    <ellipse cx="120" cy="153" rx="27" ry="19" fill="#eaf3ff"/>
+    <g fill="#35205f"><ellipse cx="84" cy="134" rx="9" ry="11"/><ellipse cx="156" cy="134" rx="9" ry="11"/></g>
+    <g fill="#fff"><circle cx="87" cy="130" r="3.600"/><circle cx="159" cy="130" r="3.600"/><circle cx="81" cy="139" r="1.800"/><circle cx="153" cy="139" r="1.800"/></g>
+    <g fill="#ffa9cb"><ellipse cx="65" cy="153" rx="11" ry="7"/><ellipse cx="175" cy="153" rx="11" ry="7"/></g>
+    <path d="M113 144h14c2 0 2 2 1 3l-6 6c-1 1-3 1-4 0l-6-6c-1-1-1-3 1-3z" fill="#f2719f"/>
+    <path d="M120 153c0 8-10 10-13 4M120 153c0 8 10 10 13 4" stroke="#35205f" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <g fill="#b4d3fb"><ellipse cx="101" cy="194" rx="11" ry="15" transform="rotate(-24 101 194)"/><ellipse cx="139" cy="194" rx="11" ry="15" transform="rotate(24 139 194)"/></g>
+   </svg><span>Weiss ich nicht</span>
+  </button>
+  <div id="card"><div id="digit" aria-live="polite"></div><div id="bubble" hidden></div></div>
+  <button class="animal" id="yes" aria-label="Weiss ich, richtig">
+   <svg viewBox="0 0 240 250" aria-hidden="true">
+    <ellipse cx="116" cy="240" rx="70" ry="8" fill="#e07fae"/>
+    <path d="M74 214c-26 10-46-4-44-26 2-14 14-18 20-10-2 12 10 14 26 8z" fill="#b48cf0"/>
+    <path d="M72 226c-22 10-42 2-46-14 14 8 28 4 46-8z" fill="#8fbcf8"/>
+    <path d="M116 150c32 0 48 26 48 54 0 26-18 36-48 36s-48-10-48-36c0-28 16-54 48-54z" fill="#fff"/>
+    <g fill="#fff" stroke="#e6d9fa" stroke-width="3"><path d="M72 222c0-18 38-18 38 0v10c0 10-38 10-38 0z"/><path d="M122 222c0-18 38-18 38 0v10c0 10-38 10-38 0z"/></g>
+    <g fill="#b48cf0"><path d="M72 229h38v3c0 11-38 11-38 0z"/><path d="M122 229h38v3c0 11-38 11-38 0z"/></g>
+    <path d="M66 94C54 76 54 58 62 48c14 4 26 16 30 32z" fill="#fff"/><path d="M71 84c-6-10-7-18-4-24 7 4 13 10 16 18z" fill="#ffc2da"/>
+    <path d="M166 94c12-18 12-36 4-46-14 4-26 16-30 32z" fill="#fff"/><path d="M161 84c6-10 7-18 4-24-7 4-13 10-16 18z" fill="#ffc2da"/>
+    <path d="M116 72c46 0 74 26 74 58 0 30-28 46-74 46s-74-16-74-46c0-32 28-58 74-58z" fill="#fff"/>
+    <path d="M100 76 113 12c1-5 5-5 6 0l13 64z" fill="#ffd977"/>
+    <path d="m109 34 13 -5M105 52l21-7M102 69l27-9" stroke="#f3b94a" stroke-width="4" stroke-linecap="round"/>
+    <path d="M122 64c-30-8-62 4-76 34-8 18-20 24-30 22 4 10 14 14 22 12-8 10-18 12-24 10 8 16 30 16 40 2 10-16 12-30 26-40 16-12 34-18 42-40z" fill="#b48cf0"/>
+    <path d="M116 66c-26 0-50 12-60 38-4 12-10 18-18 20 8 4 18 2 24-8 10-18 28-26 46-30 12-4 16-12 8-20z" fill="#ff9cc6"/>
+    <path d="M112 66c16-6 40 0 50 24-18 2-42-4-50-24z" fill="#8fbcf8"/>
+    <g fill="#35205f"><ellipse cx="84" cy="134" rx="9" ry="11"/><ellipse cx="150" cy="134" rx="9" ry="11"/></g>
+    <g fill="#fff"><circle cx="87" cy="130" r="3.600"/><circle cx="153" cy="130" r="3.600"/><circle cx="81" cy="139" r="1.800"/><circle cx="147" cy="139" r="1.800"/></g>
+    <g fill="#ffb3d1"><ellipse cx="68" cy="154" rx="11" ry="7"/><ellipse cx="167" cy="154" rx="11" ry="7"/></g>
+    <ellipse cx="117" cy="156" rx="28" ry="16" fill="#ffe3ef"/>
+    <g fill="#e58bb2"><circle cx="108" cy="151" r="2.500"/><circle cx="126" cy="151" r="2.500"/></g>
+    <path d="M109 159c3 6 13 6 16 0" stroke="#35205f" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <circle cx="190" cy="196" r="34" fill="#1f9d57" stroke="#fff" stroke-width="7"/>
+    <path d="m174 197 12 13 21-25" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+   </svg><span>Weiss ich</span>
+  </button>
+ </div>
+</main>
+
+<style>
+#sum{min-height:100%;max-width:860px;margin:auto;padding:36px 20px 48px}
+#sum h1{font-size:clamp(32px,6vw,46px);line-height:1.1;margin:0 0 24px}
+#sum section{background:#fff;border-radius:28px;padding:20px 22px 24px;margin-bottom:18px}
+#sum h2{margin:0 0 14px;font-size:21px;display:flex;align-items:center;gap:10px}
+#sum h2 i{width:20px;height:20px;border-radius:50%;flex:none}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:12px}
+.tile{border-radius:18px;padding:8px 6px 12px;text-align:center;font-size:14px;line-height:1.35}
+.tile b{display:block;font-size:54px;line-height:1.2}
+#again{min-height:56px;padding:10px 30px;border-radius:28px;background:#6b3fb8;color:#fff;font-weight:700;font-size:19px}
+</style>
+<main id="sum" hidden><h1 tabindex="-1" id="sumh">Das kannst du schon</h1><div id="lists"></div><button id="again">Nochmals spielen</button></main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const WORDS=['null','eins','zwei','drei','vier','fünf','sechs','sieben','acht','neun'];
+// Eigene Aufnahmen: z. B. {0:'audio/null.mp3', 1:'audio/eins.mp3'}. Ohne Eintrag spricht die Computerstimme.
+const RECORDINGS={};
+const REPEAT_PAUSE=2000; // Zeit zum Nachsprechen, in Millisekunden
+
+const fresh=()=>({w:Array(10).fill(4),h:WORDS.map(()=>[]),last:[],cur:null,over:false});
+let s=fresh(),busy=false,turn=0,timer,audio;
+
+// Gewusst: Gewicht sinkt. Nicht gewusst: Gewicht steigt. Die letzten zwei Ziffern pausieren.
+function pick(){
+  const pool=WORDS.map((_,n)=>n).filter(n=>!s.last.includes(n));
+  let r=Math.random()*pool.reduce((a,n)=>a+s.w[n],0);
+  for(const n of pool){r-=s.w[n];if(r<0)return n}
+  return pool[pool.length-1];
+}
+function show(){
+  busy=false;$('play').classList.remove('busy');$('card').classList.remove('ok');
+  $('yes').classList.remove('on');$('no').classList.remove('on');$('bubble').hidden=true;
+  $('digit').textContent=s.cur;
+}
+function next(){s.cur=pick();s.last=[...s.last,s.cur].slice(-2);show()}
+
+const synth=window.speechSynthesis;
+function voice(){
+  const v=synth?synth.getVoices().filter(v=>/^de/i.test(v.lang)):[];
+  const score=v=>(/natural|neural|premium|enhanced|erweitert|siri/i.test(v.name)?4:0)+(/google|online/i.test(v.name)?2:0)+(/de.DE/i.test(v.lang)?1:0);
+  return v.sort((a,b)=>score(b)-score(a))[0];
+}
+if(synth)synth.getVoices();
+function say(n,done){
+  let called=false;const fin=()=>{if(!called){called=true;done()}};
+  setTimeout(fin,4000); // falls das Gerät kein Ende meldet
+  if(RECORDINGS[n]){audio=new Audio(RECORDINGS[n]);audio.onended=fin;audio.play().catch(fin);return}
+  if(!synth){fin();return}
+  synth.cancel();
+  const u=new SpeechSynthesisUtterance(WORDS[n]),v=voice();
+  u.lang='de-DE';if(v){u.voice=v;u.lang=v.lang}
+  u.rate=1;u.onend=fin;u.onerror=fin;window.utter=u;synth.speak(u);
+}
+function answer(ok){
+  if(busy||s.over)return;
+  busy=true;const t=++turn,n=s.cur;
+  s.h[n].push(ok);
+  s.w[n]=ok?Math.max(.5,s.w[n]*.4):Math.min(16,Math.max(8,s.w[n]*2));
+  $('play').classList.add('busy');$(ok?'yes':'no').classList.add('on');
+  const go=ms=>{timer=setTimeout(()=>{if(t===turn)next()},ms)};
+  if(ok){$('card').classList.add('ok');go(550)}
+  else{$('bubble').textContent=WORDS[n];$('bubble').hidden=false;say(n,()=>{if(t===turn)go(REPEAT_PAUSE)})}
+}
+// «Gut»: Die letzten zwei Antworten waren gewusst (bei nur einer Antwort: diese eine).
+const good=h=>h.slice(-2).every(Boolean);
+function summary(){
+  const g=[[],[],[]];s.h.forEach((h,n)=>g[h.length?(good(h)?0:1):2].push(n));
+  const defs=[['Kann ich schon gut',g[0],'#1f9d57','#d8f3e3'],['Übe ich noch',g[1],'#8a5cd6','#e9ddff'],['Noch nicht drangekommen',g[2],'#3f86e8','#dcebff']];
+  $('sumh').textContent=g[2].length===10?'Noch keine Ziffer geübt':'Deine Ziffern';
+  $('lists').innerHTML=defs.filter(d=>d[1].length).map(([t,ns,c,bg])=>`<section><h2><i style="background:${c}"></i>${t}</h2><div class="tiles">${ns.map(n=>{
+    const r=s.h[n].filter(Boolean).length,f=s.h[n].length-r;
+    return `<div class="tile" style="background:${bg}"><b>${n}</b>${s.h[n].length?`${r} richtig<br>${f} falsch`:WORDS[n]}</div>`}).join('')}</div></section>`).join('');
+  $('game').hidden=true;$('sum').hidden=false;
+}
+$('yes').onclick=()=>answer(true);
+$('no').onclick=()=>answer(false);
+$('end').onclick=()=>{turn++;clearTimeout(timer);if(synth)synth.cancel();if(audio)audio.pause();s.over=true;summary();scrollTo(0,0);$('sumh').focus()};
+$('again').onclick=()=>{s=fresh();$('sum').hidden=true;$('game').hidden=false;next()};
+
+const start=d=>{if(d&&d.w&&d.h){s=d;s.over?summary():show()}else next()};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>s);
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
